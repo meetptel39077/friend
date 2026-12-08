@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever Friendship ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #240046, #590d22, #800f2f);
+    color: white;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+h1 {
+    font-size: clamp(28px, 6vw, 48px);
+    margin-bottom: 20px;
+    text-shadow: 0 0 15px #ff4d6d;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+button, a {
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.main-btn {
+    margin-top: 30px;
+    padding: 16px 30px;
+    border: 2px solid white;
+    border-radius: 50px;
+    background: #ff1744;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: 0 0 25px #ff1744;
+    transition: .3s;
+}
+
+.main-btn:hover {
+    transform: scale(1.1);
+    background: #ff4d6d;
+}
+
+#heartPage, #friendshipPage {
+    display: none;
+}
+
+/* Opening */
+.opening-link {
+    color: #ffb3c6;
+    font-size: 22px;
+    border-bottom: 2px dashed white;
+    padding-bottom: 8px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 5px pink; }
+    to { text-shadow: 0 0 25px red; }
+}
+
+/* Big heart */
+.heart {
+    font-size: clamp(110px, 25vw, 190px);
+    animation: heartbeat 1.2s infinite;
+    filter: drop-shadow(0 0 30px red);
+    margin: 20px;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.18); }
+}
+
+/* Hug animation */
+.hug-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(55px, 12vw, 90px);
+    gap: 15px;
+    margin: 35px;
+}
+
+.person {
+    display: inline-block;
+}
+
+.hug-area.active .left {
+    animation: hugLeft 1.5s forwards;
+}
+
+.hug-area.active .right {
+    animation: hugRight 1.5s forwards;
+}
+
+@keyframes hugLeft {
+    to { transform: translateX(30px) rotate(15deg); }
+}
+
+@keyframes hugRight {
+    to { transform: translateX(-30px) rotate(-15deg); }
+}
+
+/* Names */
+.names {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    max-width: 700px;
+    margin-top: 25px;
+}
+
+.name {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid #ff8fa3;
+    padding: 12px 20px;
+    border-radius: 30px;
+    box-shadow: 0 0 12px #ff4d6d;
+    animation: float 3s infinite alternate;
+}
+
+@keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-8px); }
+}
+
+/* Floating decorations */
+.decoration {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    animation: rise 7s linear forwards;
+    z-index: 10;
+}
+
+@keyframes rise {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.footer {
+    margin-top: 35px;
+    color: #ffb3c6;
+    font-size: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<section class="page" id="homePage">
+    <h1>✨ A Special Friendship ✨</h1>
+    <p>
+        Some friendships are not made by blood,<br>
+        they are made by memories, laughter and love. ❤️
+    </p>
+
+    <br><br>
+
+    <a class="opening-link" onclick="showHeart()">
+        ❤️ CLICK HERE TO OPEN OUR FRIENDSHIP ❤️
+    </a>
+
+    <p class="footer">A friendship that lasts FOREVER ♾️</p>
+</section>
+
+
+<!-- PAGE 2 -->
+<section class="page" id="heartPage">
+
+    <h1>Our Friendship Is Special ❤️</h1>
+
+    <div class="heart">❤️</div>
+
+    <p>
+        No matter where life takes us,<br>
+        our friendship will always remain special.
+    </p>
+
+    <button class="main-btn" onclick="showFriendship()">
+        VIEW OUR FRIENDSHIP 💖
+    </button>
+
+</section>
+
+
+<!-- PAGE 3 -->
+<section class="page" id="friendshipPage">
+
+    <h1>🫂 A BIG FRIENDSHIP HUG! 🫂</h1>
+
+    <div class="hug-area" id="hug">
+        <span class="person left">🧑</span>
+        <span class="person right">🧑</span>
+    </div>
+
+    <h1>WE ARE BEST FRIENDS! ❤️</h1>
+
+    <p>
+        Together we laugh.<br>
+        Together we make memories.<br>
+        Together we create unforgettable moments.
+    </p>
+
+    <h1 style="margin-top:35px;">
+        ♾️ FRIENDS FOREVER ♾️
+    </h1>
+
+    <h2 style="margin-top:30px;color:#ffb3c6;">
+        MY FRIENDS ❤️
+    </h2>
+
+    <div class="names">
+        <div class="name">RAJNISH ❤️</div>
+        <div class="name">PARSHVA ❤️</div>
+        <div class="name">BHAVYA ❤️</div>
+        <div class="name">RUTIK ❤️</div>
+        <div class="name">RUDRA ❤️</div>
+        <div class="name">ATHARVA ❤️</div>
+        <div class="name">KEVAL ❤️</div>
+        <div class="name">HARSHIL ❤️</div>
+    </div>
+
+    <p class="footer">
+        Different people, one beautiful friendship! ❤️<br>
+        MADE WITH LOVE FOR OUR FRIENDSHIP ♾️
+    </p>
+
+    <button class="main-btn" onclick="location.reload()">
+        ↻ WATCH AGAIN
+    </button>
+
+</section>
+
+
+<script>
+
+function showHeart() {
+    document.getElementById("homePage").style.display = "none";
+    document.getElementById("heartPage").style.display = "flex";
+}
+
+function showFriendship() {
+    document.getElementById("heartPage").style.display = "none";
+    document.getElementById("friendshipPage").style.display = "flex";
+
+    const hug = document.getElementById("hug");
+    hug.classList.add("active");
+
+    for(let i = 0; i < 40; i++) {
+        setTimeout(createDecoration, i * 100);
+    }
+}
+
+// Floating hearts and stars
+function createDecoration() {
+    const item = document.createElement("div");
+    item.className = "decoration";
+
+    const symbols = ["❤️", "💖", "💕", "✨", "💗", "🌹", "⭐"];
+    item.innerHTML = symbols[Math.floor(Math.random() * symbols.length)];
+
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (15 + Math.random() * 25) + "px";
+    item.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 9000);
+}
+
+// Continuous background decoration
+setInterval(createDecoration, 650);
+
+</script>
+
+</body>
+</html>
